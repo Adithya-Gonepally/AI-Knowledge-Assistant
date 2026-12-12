@@ -8,22 +8,19 @@ An AI-powered document assistant that allows users to upload PDFs, ask questions
 flowchart LR
     U["User / Browser"]
 
-    subgraph GCP["Google Cloud Platform - Compute Engine VM"]
-        subgraph Docker["Docker Compose"]
-            N["Nginx<br/>Reverse Proxy"]
-            R["React Frontend"]
-            F["FastAPI Backend"]
-            DB[("PostgreSQL<br/>+ pgvector")]
-        end
+    subgraph GCP["GCP Compute Engine VM - Docker Compose"]
+        N["Nginx Reverse Proxy"]
+        R["React Frontend"]
+        F["FastAPI Backend"]
+        DB[("PostgreSQL + pgvector")]
     end
 
     GEM["Google Gemini API"]
 
     U -->|"HTTP"| N
-    N --> R
+    N -->|"Serves UI"| R
+    R -->|"API Calls"| N
     N -->|"API Requests"| F
-    R -->|"User Interactions"| N
     F <-->|"SQL / Vector Search"| DB
     F <-->|"Embeddings / LLM"| GEM
-</mermaid>
 ```
