@@ -1,0 +1,32 @@
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Git
+.git/
+.gitignore
+
+# Uploaded documents
+uploads/
+*.pdf
+
+# Frontend dependencies and build
+client/node_modules/
+client/dist/
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
